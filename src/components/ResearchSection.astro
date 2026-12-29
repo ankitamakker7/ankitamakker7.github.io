@@ -1,0 +1,196 @@
+---
+import { papers } from '../data/papers';
+import { profile } from '../data/profile';
+
+const primaryPapers = papers.filter((p) => !p.isEarlyWork);
+const earlyPapers = papers.filter((p) => p.isEarlyWork);
+---
+
+<section id="research" class="scroll-mt-20">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5">
+      <span class="h-4 w-1 rounded-full" style="background-color: var(--accent);" aria-hidden="true"></span>
+      <h2 class="text-base font-bold tracking-tight sm:text-lg" style="color: var(--ink);">
+        Research Experience
+      </h2>
+    </div>
+    <a
+      href={profile.socials.zenodo}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-xs font-semibold transition-colors hover:underline underline-offset-4"
+      style="color: var(--accent);"
+    >
+      Research Contributions ↗
+    </a>
+  </div>
+
+  <!-- Crisp vertical stack of readable research cards -->
+  <div class="mt-6 space-y-3.5">
+    {
+      primaryPapers.map((paper) => {
+        const bibtexId = `bib-${paper.id}`;
+        return (
+          <article class="paper-card group">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono-tech text-[11px] font-medium" style="color: var(--accent);">
+                  {paper.topic}
+                </span>
+                <span class="font-mono-tech text-[11px]" style="color: var(--ink-muted);">
+                  {paper.year}
+                </span>
+              </div>
+
+              <h3 class="mt-1.5 text-[0.95rem] font-semibold leading-snug tracking-tight">
+                {paper.url ? (
+                  <a
+                    href={paper.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="transition-colors group-hover:underline decoration-1 underline-offset-4"
+                    style="color: var(--ink);"
+                  >
+                    {paper.title}
+                  </a>
+                ) : (
+                  <span style="color: var(--ink);">{paper.title}</span>
+                )}
+              </h3>
+
+              <p class="mt-1 text-xs" style="color: var(--ink-muted);">
+                {paper.authors.map((author, idx) => (
+                  <>
+                    {author === 'Ankita Makker' ? (
+                      <span class="font-medium" style="color: var(--ink-secondary);">
+                        {author}
+                      </span>
+                    ) : (
+                      <span>{author}</span>
+                    )}
+                    {idx < paper.authors.length - 1 ? ', ' : ''}
+                  </>
+                ))}
+              </p>
+
+              <p class="mt-2 text-[0.82rem] leading-relaxed" style="color: var(--ink-secondary);">
+                {paper.summary}
+              </p>
+            </div>
+
+            {paper.bibtex && <pre id={bibtexId} class="sr-only">{paper.bibtex}</pre>}
+
+            <div
+              class="mt-3.5 flex items-center justify-between gap-2 border-t pt-2.5"
+              style="border-color: var(--border);"
+            >
+              <span class="font-mono-tech truncate text-[11px]" style="color: var(--ink-muted);">
+                {paper.doi ? paper.doi.replace('10.5281/', '') : paper.venue}
+              </span>
+
+              <div class="flex shrink-0 items-center gap-3 text-xs font-medium">
+                {paper.url && (
+                  <a
+                    href={paper.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="transition-colors hover:opacity-75"
+                    style="color: var(--ink);"
+                  >
+                    Paper ↗
+                  </a>
+                )}
+                {paper.pdfUrl && (
+                  <a
+                    href={paper.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="transition-colors hover:opacity-75"
+                    style="color: var(--ink-secondary);"
+                  >
+                    PDF
+                  </a>
+                )}
+                {paper.bibtex && (
+                  <button
+                    type="button"
+                    data-copy-bibtex={bibtexId}
+                    data-label="Cite"
+                    class="cursor-pointer transition-colors hover:opacity-75"
+                    style="color: var(--ink-secondary);"
+                  >
+                    Cite
+                  </button>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+
+  <!-- 2019 early undergrad work kept quietly at the bottom -->
+  {
+    earlyPapers.length > 0 && (
+      <div class="mt-6 border-t pt-5" style="border-color: var(--border);">
+        <p class="font-mono-tech text-[11px] uppercase tracking-wider" style="color: var(--ink-muted);">
+          Earlier Undergrad Work
+        </p>
+        {earlyPapers.map((paper) => {
+          const bibtexId = `bib-${paper.id}`;
+          return (
+            <div class="mt-2.5 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+              <div>
+                <a
+                  href={paper.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-sm font-medium hover:underline underline-offset-4"
+                  style="color: var(--ink);"
+                >
+                  {paper.title} ↗
+                </a>
+                <span class="ml-1.5 text-xs" style="color: var(--ink-muted);">
+                  {paper.venue} · {paper.year}
+                </span>
+                <p class="mt-0.5 text-xs" style="color: var(--ink-secondary);">
+                  {paper.summary}
+                </p>
+              </div>
+              {paper.bibtex && <pre id={bibtexId} class="sr-only">{paper.bibtex}</pre>}
+              <div class="flex shrink-0 items-center gap-3 self-start text-xs font-medium">
+                {paper.pdfUrl && (
+                  <a
+                    href={paper.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="transition-colors hover:opacity-75"
+                    style="color: var(--ink-secondary);"
+                  >
+                    PDF
+                  </a>
+                )}
+                {paper.bibtex && (
+                  <button
+                    type="button"
+                    data-copy-bibtex={bibtexId}
+                    data-label="Cite"
+                    class="cursor-pointer hover:opacity-75"
+                    style="color: var(--ink-secondary);"
+                  >
+                    Cite
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })}
+        <p class="mt-2.5 text-xs leading-relaxed" style="color: var(--ink-muted);">
+          <span class="font-medium" style="color: var(--ink-secondary);">ReadEasy</span>
+          {' '}· Talk, CodieCon 2019: Unsupervised PoC extracting knowledge graphs and coreferences from documents using BERT attention heads.
+        </p>
+      </div>
+    )
+  }
+</section>

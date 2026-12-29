@@ -1,0 +1,83 @@
+---
+import { salesforceWork, priorRoles } from '../data/experience';
+---
+
+<section id="experience" class="scroll-mt-20">
+  <div class="flex items-center gap-2.5">
+    <span class="h-4 w-1 rounded-full" style="background-color: var(--accent);" aria-hidden="true"></span>
+    <h2 class="text-base font-bold tracking-tight sm:text-lg" style="color: var(--ink);">
+      Professional Experience
+    </h2>
+  </div>
+
+  <!-- Salesforce -->
+  <div class="mt-6">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <div>
+        <h3 class="text-lg font-semibold tracking-tight" style="color: var(--ink);">
+          Salesforce
+        </h3>
+        <p class="mt-0.5 text-sm font-medium" style="color: var(--accent);">
+          Senior Member of Technical Staff (SMTS)
+        </p>
+        <p class="mt-0.5 font-mono-tech text-[11px]" style="color: var(--ink-muted);">
+          Intern ’22 → MTS ’23–’25 → SMTS ’25–Now
+        </p>
+      </div>
+      <span class="font-mono-tech text-xs" style="color: var(--ink-muted);">
+        San Francisco, CA
+      </span>
+    </div>
+
+    <div class="mt-5 space-y-4">
+      {
+        salesforceWork.map((item) => (
+          <div class="border-l-2 pl-3.5" style="border-color: var(--border);">
+            <h4 class="text-sm font-semibold" style="color: var(--ink);">
+              {item.title}
+            </h4>
+            <p class="mt-0.5 text-[0.84rem] leading-relaxed" style="color: var(--ink-secondary);">
+              {item.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Prior roles -->
+  <div class="mt-8 divide-y border-t" style="border-color: var(--border);">
+    {
+      priorRoles.map((role) => (
+        <div class="py-6" style="border-color: var(--border);">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-base font-semibold" style="color: var(--ink);">
+              {role.company}
+            </h3>
+            <span class="font-mono-tech text-xs" style="color: var(--ink-muted);">
+              {role.period} · {role.location}
+            </span>
+          </div>
+          <p class="mt-0.5 text-xs font-medium" style="color: var(--ink-secondary);">
+            {role.title}
+          </p>
+          <p class="mt-2 text-[0.84rem] leading-relaxed" style="color: var(--ink-secondary);">
+            {role.description}
+          </p>
+          {role.link && (
+            <a
+              href={role.link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-2.5 inline-flex items-center gap-1 text-xs font-medium transition-colors hover:underline underline-offset-4"
+              style="color: var(--accent);"
+            >
+              <span>{role.link.label}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          )}
+        </div>
+      ))
+    }
+  </div>
+</section>

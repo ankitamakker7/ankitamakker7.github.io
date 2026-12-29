@@ -1,0 +1,46 @@
+---
+import { education, focusLines } from '../data/experience';
+---
+
+<section id="education" class="mx-auto max-w-6xl scroll-mt-20 border-t px-6 py-14" style="border-color: var(--border);">
+  <!-- Technical Stack -->
+  <div>
+    <h2 class="section-label">Technical Stack</h2>
+    <div class="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-2">
+      {
+        focusLines.map((line) => (
+          <div>
+            <h3 class="text-xs font-semibold uppercase tracking-wide" style="color: var(--ink);">
+              {line.label}
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed" style="color: var(--ink-secondary);">
+              {line.text}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- Education -->
+  <div class="mt-14 border-t pt-12" style="border-color: var(--border);">
+    <h2 class="section-label">Education</h2>
+    <div class="mt-6 grid gap-8 sm:grid-cols-2">
+      {
+        education.map((edu) => (
+          <div>
+            <h3 class="text-[0.95rem] font-semibold" style="color: var(--ink);">
+              {edu.school}
+            </h3>
+            <p class="mt-0.5 text-sm" style="color: var(--ink-secondary);">
+              {edu.degree}
+            </p>
+            <p class="mt-1 font-mono-tech text-xs" style="color: var(--ink-muted);">
+              {edu.meta}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
