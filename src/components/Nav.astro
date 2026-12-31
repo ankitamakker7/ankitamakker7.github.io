@@ -7,8 +7,13 @@ import { profile } from '../data/profile';
   style="background-color: color-mix(in srgb, var(--bg) 90%, transparent); border-color: var(--border);"
 >
   <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-    <a href="#" class="text-sm font-semibold tracking-tight" style="color: var(--ink);">
-      {profile.name}
+    <a
+      href="#"
+      aria-label={`${profile.name} home`}
+      class="inline-flex h-8 w-8 items-center justify-center rounded-md border font-mono-tech text-xs font-semibold tracking-wider transition-colors hover:opacity-80"
+      style="border-color: var(--border-strong); color: var(--ink); background-color: var(--surface);"
+    >
+      {profile.monogram}
     </a>
 
     <div class="flex items-center gap-5 sm:gap-6">

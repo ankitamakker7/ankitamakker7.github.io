@@ -1,0 +1,43 @@
+---
+const targetUrl =
+  'https://zenodo.org/search?q=metadata.creators.person_or_org.identifiers.identifier%3A0009-0000-7692-3344&l=list&p=1&s=10&sort=bestmatch';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research Contributions | Ankita Makker</title>
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${targetUrl}`} />
+    <link rel="canonical" href={targetUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline define:vars={{ targetUrl }}>
+      window.location.replace(targetUrl);
+    </script>
+    <style>
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 1.5rem;
+        background: #ffffff;
+        color: #0f172a;
+        text-align: center;
+      }
+      a {
+        color: #2563eb;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>Redirecting to Ankita Makker's research contributions on Zenodo...</p>
+      <p><a href={targetUrl}>Click here if you are not redirected automatically.</a></p>
+    </main>
+  </body>
+</html>
